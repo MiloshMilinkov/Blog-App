@@ -1,2 +1,16 @@
 node_modules/
 .env
+
+# Secrets and build output (repo hardening)
+.env*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+dist/
+.wrangler/
+__pycache__/
+.venv/

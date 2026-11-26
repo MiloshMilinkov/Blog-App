@@ -1,5 +1,8 @@
 # Full-Stack Blogging Application
 
+> **⚠️ View only — not open source.**
+> This code is public for viewing only. Copying, modifying, deploying, redistributing or reusing any part of it (code, design, texts or branding), or using it to train AI models, is not allowed without written permission. See [LICENSE](LICENSE).
+
 A modern blogging platform where users can register, authenticate, and manage their own posts. Built with a Node.js/Express/MongoDB backend and a Vue.js/Vite frontend.
 
 ---
@@ -59,3 +62,11 @@ This application enables users to:
  ---
 
 ## Frontend Architecture
+
+## License
+
+Copyright © 2025-2026 Miloš Milinkov. All rights reserved.
+
+This project is proprietary and **not** open source. No licence is granted to use, copy, modify, deploy or distribute it. See [LICENSE](LICENSE) for the full terms. For permission requests, contact milos300399@gmail.com.
+
+Security issues: see [SECURITY.md](SECURITY.md).

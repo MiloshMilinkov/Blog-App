@@ -1,5 +1,6 @@
 {
   "name": "blog-app",
+  "private": true,
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -9,8 +10,8 @@
     "dev": "nodemon app.js"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Miloš Milinkov <milos300399@gmail.com>",
+  "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
     "bcrypt": "^5.1.1",
