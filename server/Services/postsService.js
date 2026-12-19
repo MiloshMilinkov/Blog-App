@@ -25,7 +25,7 @@ export const patchPostById = async (id, data) => {
         {_id: id},
         { title, body, updatedAt: Date.now()},
         { 
-          new: true,
+          returnDocument: 'after',
           runValidators: true 
         }
       ).lean()
