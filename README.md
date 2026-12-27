@@ -1,67 +1,40 @@
-# Full-Stack Blogging Application
+# Blog App
+
+A Vue and Express blogging project with registration, sign-in, post search and an editor. Readers can browse posts and open a single article. The frontend also provides controls for creating, editing and deleting posts.
 
 > **⚠️ View only — not open source.**
 > This code is public for viewing only. Copying, modifying, deploying, redistributing or reusing any part of it (code, design, texts or branding), or using it to train AI models, is not allowed without written permission. See [LICENSE](LICENSE).
 
-A modern blogging platform where users can register, authenticate, and manage their own posts. Built with a Node.js/Express/MongoDB backend and a Vue.js/Vite frontend.
+## From page to API
 
----
+| Task | Vue interface | Express routes |
+| --- | --- | --- |
+| **Browse** | [Post list](vue/src/components/Posts/StoredPosts.vue) and [article view](vue/src/components/Posts/PostDetail.vue) | [List, search and retrieve posts](server/routes/posts.js) |
+| **Write** | [Create](vue/src/components/Posts/CreatePost.vue) and [edit](vue/src/components/Posts/EditPost.vue) forms | [Create, update and delete](server/routes/posts.js) |
+| **Sign in** | [Registration and login](vue/src/components/Users) | [Register, log in, log out and check the current user](server/routes/users.js) |
 
-## Overview
+[Vue Router](vue/src/router/router.js) switches between views. The server separates [request validation](server/validators), [controllers](server/controllers) and [database operations](server/Services).
 
-This application enables users to:
+## Local development
 
-- Register and log in  
-- Create, read, update, and delete their own blog posts (CRUD)  
-- Navigate seamlessly through the app with a single-page experience  
+Use Node.js 20.19 or later. The server uses MongoDB and Redis. Keep its local configuration outside version control.
 
----
+| Terminal | Working directory | Install | Start |
+| --- | --- | --- | --- |
+| API | Repository root | `npm ci` | `npm run dev` |
+| Web app | [vue](vue) | `npm ci` | `npm run dev` |
 
-## Core Features
+### Available checks
 
-- **Post Management**  
-  - Create, edit, and delete blog posts  
-- **User Dashboard**  
-  - View a list of your own posts, with quick links to edit or delete  
-- **Routing & Navigation**  
-  - Client-side routing powered by Vue Router  
+- `npm test` at the root runs the [offline database tests](test/mongodb.test.js).
+- `npm run typecheck` at the root covers the database configuration and models.
+- `npm run build` in `vue/` builds the frontend with Vite.
 
----
+## How it was built
 
-## Tech Stack
+The [Vue 3 frontend](vue/src) uses Vue Router, Axios and Tailwind CSS. The [Express entry point](app.js) connects the API to [Mongoose models](server/Models) for users and posts. Redis supports request rate limiting.
 
-- **Backend**  
-  - Node.js  
-  - Express  
-  - MongoDB  
-  - Mongoose ODM  
-  - ioReddis
-- **Frontend**  
-  - Vue.js 3  
-  - Vite  
-  - Vue Router  
-  - TailwindCSS
-- **API Testing**  
-  - Thunder Client  
-- **Version Control**  
-  - Git & GitHub  
-
----
-
-## Backend Architecture
-- **Server**  
- - controllers     # Request handlers for auth & posts
- - models          # Mongoose schemas (User, Post)
- - routes          # Express routers (auth.js, posts.js)
- - services        # Bis and DB logic
- - middleware      # authenticateUser (JWT), limiter (rate limtier) 
- - validators      # Data validation
- - config          # DB,ioRedis
- - app.js          # Entry point (Express setup)
-
- ---
-
-## Frontend Architecture
+[Development workflow](https://github.com/MiloshMilinkov/claude-workflow) · [Project guide](CLAUDE.md)
 
 ## License
 
