@@ -19,10 +19,10 @@ A Vue and Express blogging project with registration, sign-in, post search and a
 
 Use Node.js 20.19 or later. The server uses MongoDB and Redis. Keep its local configuration outside version control.
 
-| Terminal | Working directory | Install | Start |
-| --- | --- | --- | --- |
-| API | Repository root | `npm ci` | `npm run dev` |
-| Web app | [vue](vue) | `npm ci` | `npm run dev` |
+Open two terminals. In each directory, run `npm ci` followed by `npm run dev`.
+
+- **API** — use the repository root.
+- **Web app** — use the [vue](vue) directory.
 
 ### Available checks
 
